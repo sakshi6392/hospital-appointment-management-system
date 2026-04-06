@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareLink Hospital | Premier Patient Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <nav class="navbar animate-fade-down">
+        <div class="nav-container">
+            <div class="logo"><i data-lucide="shield-plus"></i> CareLink <span>Hospital</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#gallery">Infrastructure</a></li>
+                <li><a href="#doctors">Specialists</a></li>
+                <li><a href="#booking">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content animate-fade-up">
+            <h1>Advanced Care, <span>Compassionate Heart</span></h1>
+            <p>Experience world-class healthcare with our elite specialists.</p>
+        </div>
+    </header>
+
+    <section id="gallery" class="section scroll-reveal">
+        <div class="container">
+            <h2 class="title">Our Modern <span>Infrastructure</span></h2>
+            <div class="gallery-grid" id="mainGallery">
+                </div>
+        </div>
+    </section>
+
+    <section id="doctors" class="section light-gray-bg scroll-reveal">
+        <div class="container">
+            <h2 class="title">Our Expert <span>Specialists</span></h2>
+            <div class="doctor-grid" id="doctorGrid"></div>
+        </div>
+    </section>
+
+    <section id="booking" class="section light-blue-bg scroll-reveal">
+        <div class="container">
+            <div class="booking-card">
+                <h2 class="title" style="margin-bottom: 30px;">Secure <span>Your Slot</span></h2>
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label>Patient Full Name</label>
+                        <input type="text" id="patientName" required placeholder="Enter full name">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Specialization</label>
+                            <select id="specSelect" onchange="updateDoctorList()" required>
+                                <option value="" disabled selected>Choose Specialty</option>
+                                <option value="Cardiology">Cardiology</option>
+                                <option value="Neurology">Neurology</option>
+                                <option value="Orthopedics">Orthopedics</option>
+                                <option value="Pathology">Pathology</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Doctor</label>
+                            <select id="doctorSelect" required>
+                                <option value="" disabled selected>Select Doctor</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Appointment Date</label>
+                        <input type="date" id="appDate" required>
+                    </div>
+                    <button type="submit" class="cta-btn btn-pulse">Confirm Appointment</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="dashboard" class="section white-bg scroll-reveal">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2 class="title" style="margin-bottom: 0;">My <span>Appointments</span></h2>
+                <button onclick="clearAll()" class="btn-clear-all">Clear All History</button>
+            </div>
+            <div id="appointmentsList" class="history-grid"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 CareLink Hospital | Developed by <strong>Sakshi & Sumit</strong></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
